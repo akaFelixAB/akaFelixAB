@@ -3,7 +3,7 @@
 Three driver fixes accepted by Linux kernel maintainers: two applied as
 standalone commits and one folded into a driver-introduction commit.
 
-### I²C — Annotate the Diolan U2C serial number as little-endian
+### I2C — Annotate the Diolan U2C serial number as little-endian
 
 Changed the adapter's serial number from `u32` to `__le32`, since the value
 is already little-endian. This makes the type match the existing
