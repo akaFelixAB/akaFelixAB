@@ -3,10 +3,12 @@
 Three driver fixes accepted by Linux kernel maintainers: two applied as
 standalone commits and one folded into a driver-introduction commit.
 
-### I²C — Fix a Sparse endianness warning in the Diolan U2C driver
+### I²C — Annotate the Diolan U2C serial number as little-endian
 
-Used the kernel’s `__le32` type for the adapter’s serial number before
-passing it to the existing `le32_to_cpu()` conversion.
+Changed the adapter's serial number from `u32` to `__le32`, since the value
+is already little-endian. This makes the type match the existing
+`le32_to_cpu()` conversion and resolves a Sparse endianness warning. No
+functional change.
 
 Applied to `i2c/i2c` by Andi Shyti on November 30, 2026.
 
